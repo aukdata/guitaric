@@ -245,7 +245,18 @@ body.editing .wrap { max-width: none; padding-top: 0; padding-bottom: 48px; }
 .share-dlg h2 { overflow-wrap: anywhere; }
 .share-qr:not(:empty) { width: min(280px, 100%); margin: 8px auto 14px; background: #fff; border-radius: 8px; }
 .share-qr svg { display: block; width: 100%; height: auto; }
+.share-qr-nav { display: flex; justify-content: center; align-items: center; gap: 8px; margin: -6px 0 14px; }
+.share-qr-nav[hidden] { display: none; }
+.share-qr-at { min-width: 4.5em; text-align: center; font-variant-numeric: tabular-nums; color: var(--muted); }
 .share-actions { display: grid; gap: 8px; }
+.scan-dlg { width: min(480px, calc(100vw - 32px)); }
+.scan-view { aspect-ratio: 1; background: #000; border-radius: 8px; overflow: hidden; }
+.scan-view video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.scan-parts { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 10px; }
+.scan-parts:empty { display: none; }
+.scan-count { margin-right: 6px; font-variant-numeric: tabular-nums; color: var(--muted); }
+.scan-part { width: 12px; height: 12px; border-radius: 3px; border: 1px solid var(--line); }
+.scan-part.got { background: var(--good); border-color: var(--good); }
 .share-actions button { justify-content: flex-start; gap: 10px; }
 .keys { border-collapse: collapse; font-size: .9rem; }
 .keys td { padding: 5px 8px; border-top: 1px solid var(--line); vertical-align: top; }

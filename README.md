@@ -21,7 +21,7 @@
   - 元に戻す / やり直す、コピー・貼り付け、キーボードショートカット（`?` で一覧）
   - テキストでもまとめて入力できます（下記）
 - **書き出し / 読み込み**: 曲を `.guitaric.json` ファイルに書き出したり、ファイル（JSON またはテキスト）から読み込んだりできます。
-- **共有リンク**: 曲の … →「共有」で、曲そのものを中に入れたリンクを作ります（サーバー不要・無料）。QR コードをスマホで読む、共有メニューで送る、「Questに送る」で Meta Quest のブラウザに送る、のどれでも、開いた端末に曲が追加されます。
+- **共有リンク**: 曲の … →「共有」で、曲そのものを中に入れたリンクを作ります（サーバー不要・無料）。QR コードをスマホで読む、共有メニューで送る、「Questに送る」で Meta Quest のブラウザに送る、のどれでも、開いた端末に曲が追加されます。長い曲は QR コードが複数枚に分かれて順に切り替わり、曲の一覧の …「QRコードを読み取る」でアプリのカメラから読み取れます。
 
 ### 解析
 
@@ -100,6 +100,7 @@ git clone https://github.com/aukdata/guitaric.git
 | `js/songio.js` | 曲ファイルの形式（`.guitaric.json`、Guitaric MR と共通） |
 | `js/songfile.js` | 曲ファイルの書き出し・読み込み（曲の一覧の …） |
 | `js/share.js` | 共有リンクのダイアログ（QR コード・コピー・Quest に送る）と、リンクを開いたときの読み込み |
+| `js/vendor/jsqr.js` | QR コード読み取り（[jsQR](https://github.com/cozmo/jsQR)、Apache-2.0。ブラウザの BarcodeDetector がないときだけ読み込む） |
 | `js/vendor/qrcode.js` | QR コード生成（[qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator)、MIT） |
 | `js/icons.js` | アイコン（Lucide） |
 | `sw.js` `manifest.webmanifest` | PWA（オフライン対応） |

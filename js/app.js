@@ -33,13 +33,13 @@ document.querySelectorAll("nav .tab").forEach(t => t.addEventListener("click", (
   showView(t.dataset.view);
 }));
 window.addEventListener("hashchange", () => {
-  if (location.hash.startsWith("#s=")) importFromLink(location.href);
+  if (/^#[sq]=/.test(location.hash)) takeHash();
   else showView(location.hash.slice(1));
 });
 
 let initialView = location.hash.slice(1);
-// a share link (#s=...): its songs are added, then the song list shows
-if (initialView.startsWith("s=")) { initialView = "songs"; importFromLink(location.href); }
+// a share link (#s=...) or QR code (#q=...): its songs are added, then the song list shows
+if (/^[sq]=/.test(initialView)) { initialView = "songs"; takeHash(); }
 if (!VIEWS.includes(initialView)) { try { initialView = localStorage.getItem("guitaric.view"); } catch (e) {} }
 showView(initialView);
 

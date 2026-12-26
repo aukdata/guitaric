@@ -346,12 +346,25 @@
   <form method="dialog">
     <h2 id="shareTitle"></h2>
     <div id="shareQr" class="share-qr"></div>
+    <div id="shareQrNav" class="share-qr-nav" hidden>
+      <button id="shareQrPrev" type="button" class="icon" title="前" aria-label="前"><i data-icon="chevron-left"></i></button>
+      <span id="shareQrAt" class="share-qr-at"></span>
+      <button id="shareQrNext" type="button" class="icon" title="次" aria-label="次"><i data-icon="chevron-right"></i></button>
+      <button id="shareQrPlay" type="button" class="icon" title="一時停止" aria-label="一時停止"><i data-icon="pause"></i></button>
+    </div>
     <div class="share-actions">
       <button id="shareNative" type="button"><i data-icon="share-2"></i>共有</button>
       <button id="shareCopy" type="button"><i data-icon="link"></i>リンクをコピー</button>
       <button id="shareQuest" type="button"><i data-icon="glasses"></i>Questに送る</button>
     </div>
     <div class="dlg-actions"><span id="shareMsg" class="saved" role="status"></span><button type="submit" class="primary">閉じる</button></div>
+  </form>
+</dialog>
+<dialog id="scanDlg" class="ed-dlg scan-dlg">
+  <form method="dialog">
+    <div class="scan-view"><video id="scanVideo" playsinline muted></video></div>
+    <div id="scanParts" class="scan-parts"></div>
+    <div class="dlg-actions"><span id="scanMsg" class="saved" role="status"></span><button type="submit" class="primary">閉じる</button></div>
   </form>
 </dialog>
 <script src="js/icons.js"></script>
