@@ -76,6 +76,8 @@ $("shareQuest").addEventListener("click", () => {
 async function importFromLink(link) {
   const r = await addSongLink(link);
   if (!r) return false;
+  // a link opened while the reader waits for more codes (e.g. the last code opened by the phone's own camera)
+  if ($("scanDlg").open) $("scanDlg").close();
   showView("songs");
   if (r.added.length) renderSongList();
   $("eFileMsg").textContent = importMessage(r);
