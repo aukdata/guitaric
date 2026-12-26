@@ -38,7 +38,7 @@ function stopMetronome() {
 
 // on while the practice mic is on, the click is set and the model is not playing; restart: from the bar head
 function updateMetronome(restart) {
-  const want = !!practice.stream && !!transport.click && !model.sources.length && !$("view-practice").hidden;
+  const want = !!practice.stream && !!transport.click && !model.sources.length && practiceShown();
   if (!want || restart) stopMetronome();
   if (want) startMetronome();
 }

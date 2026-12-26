@@ -92,11 +92,15 @@ git clone https://github.com/aukdata/guitaric.git
 | `js/editor.js` | 曲の一覧 |
 | `js/tabedit.js` | TAB エディタ |
 | `js/tab.js` | TAB譜の描画（SVG） |
-| `js/practice.js` | 練習画面と判定 |
+| `js/practice.js` | 練習画面 |
+| `js/judge.js` | 練習の判定（Guitaric MR と共通） |
 | `js/player.js` | お手本の再生 |
 | `js/metronome.js` | クリック |
-| `js/songfile.js` | 曲ファイルの書き出し・読み込み |
+| `js/songio.js` | 曲ファイルの形式（`.guitaric.json`、Guitaric MR と共通） |
+| `js/songfile.js` | 曲ファイルの書き出し・読み込み（曲の一覧の …） |
 | `js/icons.js` | アイコン（Lucide） |
 | `sw.js` `manifest.webmanifest` | PWA（オフライン対応） |
 
 `main` ブランチが GitHub Pages に公開されます。
+
+Meta Quest 3 のパススルー表示で練習する [Guitaric MR](https://github.com/aukdata/guitaric-mr) は別のアプリです。`js/` の共通ファイル（`icons.js` `core.js` `songs.js` `tab.js` `player.js` `metronome.js` `judge.js` `songio.js`）をコピーして使っています。
