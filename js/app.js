@@ -32,9 +32,14 @@ document.querySelectorAll("nav .tab").forEach(t => t.addEventListener("click", (
   history.replaceState(null, "", "#" + t.dataset.view);
   showView(t.dataset.view);
 }));
-window.addEventListener("hashchange", () => showView(location.hash.slice(1)));
+window.addEventListener("hashchange", () => {
+  if (location.hash.startsWith("#s=")) importFromLink(location.href);
+  else showView(location.hash.slice(1));
+});
 
 let initialView = location.hash.slice(1);
+// a share link (#s=...): its songs are added, then the song list shows
+if (initialView.startsWith("s=")) { initialView = "songs"; importFromLink(location.href); }
 if (!VIEWS.includes(initialView)) { try { initialView = localStorage.getItem("guitaric.view"); } catch (e) {} }
 showView(initialView);
 

@@ -2,13 +2,16 @@
 // File format: { "app": "guitaric", "version": 1, "songs": [{ "title", "text", "grid"? }] } (the tempo is "@bpm" in the text;
 // files from before that carry "bpm", which import puts into the text)
 // Import also takes a bare song or an array of songs, and a plain .txt file of song text.
+// Share links carry the same file in the URL: <app URL>#s=<deflate-raw, base64url> (no server: the songs are
+// in the link itself). Opening one adds its songs, like importing the file.
 
 const fileSafe = name => name.replace(/[\\/:*?"<>|]+/g, "_").trim() || "guitaric";
 
+const songFileData = songs => ({ app: "guitaric", version: 1,
+  songs: songs.map(s => ({ title: s.title, text: textWithBpm(s), ...(s.grid && s.grid !== 8 ? { grid: s.grid } : {}) })) });
+
 function exportSongs(songs, name) {
-  const data = { app: "guitaric", version: 1,
-    songs: songs.map(s => ({ title: s.title, text: textWithBpm(s), ...(s.grid && s.grid !== 8 ? { grid: s.grid } : {}) })) };
-  const blob = new Blob([JSON.stringify(data, null, 2) + "\n"], { type: "application/json" });
+  const blob = new Blob([JSON.stringify(songFileData(songs), null, 2) + "\n"], { type: "application/json" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
   a.download = fileSafe(name) + ".guitaric.json";
@@ -53,6 +56,34 @@ async function addSongFiles(files) {
   }
   const saved = !added.length || saveUserSongs(mine);
   return { added, skipped, problems, saved };
+}
+
+/* ----- share links ----- */
+// where links point: this page when it is on the web, the published app when opened from a file
+const SHARE_HOME = "https://aukdata.github.io/guitaric/";
+const shareBase = () => /^https?:$/.test(location.protocol) && !/^(localhost|127\.)/.test(location.hostname) ? location.origin + location.pathname : SHARE_HOME;
+
+async function pipeBytes(bytes, stream) {
+  return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer());
+}
+async function songsToLink(songs) {
+  const z = await pipeBytes(new TextEncoder().encode(JSON.stringify(songFileData(songs))), new CompressionStream("deflate-raw"));
+  let bin = ""; for (const b of z) bin += String.fromCharCode(b);
+  return shareBase() + "#s=" + btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+// the song-file contents in a share link (or in just its "#s=..." part), or null when it isn't one
+async function linkContent(link) {
+  const m = /#s=([A-Za-z0-9_-]+)/.exec(String(link || "").trim());
+  if (!m) return null;
+  const bin = atob(m[1].replace(/-/g, "+").replace(/_/g, "/"));
+  const z = Uint8Array.from(bin, c => c.charCodeAt(0));
+  return new TextDecoder().decode(await pipeBytes(z, new DecompressionStream("deflate-raw")));
+}
+// adds the songs in a share link, like addSongFiles (null when the text has no link)
+async function addSongLink(link) {
+  let content;
+  try { content = await linkContent(link); } catch (e) { return { added: [], skipped: 0, problems: ["リンクが壊れています"], saved: true }; }
+  return content === null ? null : addSongFiles([{ name: "link", text: async () => content }]);
 }
 
 // the message after an import

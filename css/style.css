@@ -239,7 +239,14 @@ body.editing .wrap { max-width: none; padding-top: 0; padding-bottom: 48px; }
 .ed-dlg::backdrop { background: rgba(0, 0, 0, .35); }
 .ed-dlg h2 { margin: 0 0 8px; }
 .ed-dlg textarea { width: 100%; font-family: var(--f-mono); font-size: 16px; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; resize: vertical; }
-.dlg-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+.dlg-actions { display: flex; justify-content: flex-end; align-items: center; gap: 8px; margin-top: 12px; }
+.dlg-actions .saved { margin-right: auto; }
+.share-dlg { width: min(400px, calc(100vw - 32px)); }
+.share-dlg h2 { overflow-wrap: anywhere; }
+.share-qr:not(:empty) { width: min(280px, 100%); margin: 8px auto 14px; background: #fff; border-radius: 8px; }
+.share-qr svg { display: block; width: 100%; height: auto; }
+.share-actions { display: grid; gap: 8px; }
+.share-actions button { justify-content: flex-start; gap: 10px; }
 .keys { border-collapse: collapse; font-size: .9rem; }
 .keys td { padding: 5px 8px; border-top: 1px solid var(--line); vertical-align: top; }
 .keys td:first-child { white-space: nowrap; }

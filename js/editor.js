@@ -40,9 +40,11 @@ function songRow(s) {
   const play = iconButton("play", "練習する", () => openPractice(s.id), "play");
   const edit = iconButton("pencil", s.preset ? "コピーして編集" : "編集", () => (s.preset ? copy() : openEditor(s)));
   const more = iconButton("ellipsis", "その他", e => showMenu(e.currentTarget, s.preset ? [
+    { label: "共有", icon: "share-2", run: () => openShare([s], s.title) },
     { label: "コピーして編集", icon: "pencil", run: copy },
     { label: "ファイルに書き出す", icon: "download", run: () => exportSongs([s], s.title) },
   ] : [
+    { label: "共有", icon: "share-2", run: () => openShare([s], s.title) },
     { label: "コピーして編集", icon: "pencil", run: copy },
     { label: "ファイルに書き出す", icon: "download", run: () => exportSongs([s], s.title) },
     { label: "削除", icon: "trash-2", danger: true, run: () => deleteSong(s) },
